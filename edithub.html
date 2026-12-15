@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EDIT HUB — cinematic video editing, reels, YouTube videos and creative visuals." />
+  <title>EDIT HUB — Video Editor & Creative Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090909;--panel:#121212;--panel2:#181818;--text:#f5f3ef;--muted:#a6a19a;--line:#292929;--accent:#ff6b24;--accent2:#ff9a52}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1140px,calc(100% - 44px));margin:auto}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(9,9,9,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:.12em}
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:30px;align-items:center;color:#d5d0ca;font-size:.9rem}
+    .nav-links a:hover{color:var(--accent)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:5px;background:var(--accent);color:#111;font-weight:700;border:1px solid var(--accent);transition:.25s}
+    .nav-cta:hover,.btn:hover{background:var(--accent2);transform:translateY(-2px)}
+    .menu{display:none;background:none;border:0;color:white;font-size:1.6rem}
+    .hero{min-height:690px;display:grid;align-items:center;position:relative;isolation:isolate;padding:90px 0 100px}
+    .hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 78% 43%,rgba(255,107,36,.19),transparent 38%),linear-gradient(115deg,#090909 35%,rgba(9,9,9,.78)),url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1800&q=85') center/cover;opacity:.62}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent2);font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px}
+    .eyebrow:before{content:"";width:30px;height:1px;background:var(--accent)}
+    h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.08}
+    h1{font-size:clamp(3.5rem,8vw,7rem);letter-spacing:-.065em;max-width:850px}
+    h1 span{color:var(--accent)}
+    .hero-copy{max-width:570px;color:#c5c0ba;font-size:1.08rem;margin:25px 0 32px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border:1px solid #777;border-radius:5px;font-weight:600;transition:.25s}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+    .hero-note{margin-top:70px;display:flex;gap:38px;flex-wrap:wrap;color:#c5c0ba;font-size:.82rem}
+    .hero-note strong{display:block;font:700 1.45rem 'Space Grotesk';color:white}
+    section{padding:100px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}
+    .section-head h2{font-size:clamp(2.2rem,5vw,3.7rem);letter-spacing:-.05em}
+    .section-head p{max-width:420px;color:var(--muted)}
+    .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .work-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;transition:.3s}
+    .work-card:hover{transform:translateY(-6px);border-color:#6a3a24}
+    .work-thumb{height:260px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 70% 25%,#65351f,#21140f 38%,#111 75%)}
+    .work-card:nth-child(2) .work-thumb{background:radial-gradient(circle at 25% 30%,#27424a,#111b20 45%,#101010 78%)}
+    .work-card:nth-child(3) .work-thumb{background:radial-gradient(circle at 65% 35%,#593d18,#1d170f 48%,#101010 78%)}
+    .work-card:nth-child(4) .work-thumb{background:radial-gradient(circle at 30% 35%,#442c4d,#17121d 48%,#101010 78%)}
+    .thumb-label{font:700 clamp(1.6rem,4vw,3rem) 'Space Grotesk';letter-spacing:-.06em;text-align:center;text-transform:uppercase;color:rgba(255,255,255,.9);text-shadow:0 8px 30px #000}
+    .play{position:absolute;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-size:1.15rem}
+    .work-info{padding:21px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .work-info h3{font-size:1.25rem}
+    .work-info p{color:var(--muted);font-size:.85rem;margin-top:5px}
+    .tag{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);white-space:nowrap}
+    .services{background:#0f0f0f;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .service{padding:27px;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:210px}
+    .service .num{font:600 .8rem 'Space Grotesk';color:var(--accent);letter-spacing:.15em}
+    .service h3{font-size:1.35rem;margin:28px 0 10px}
+    .service p{color:var(--muted);font-size:.92rem}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+    .about-art{min-height:420px;border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,107,36,.3),transparent 45%),url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=85') center/cover}
+    .about-art:after{content:"EDIT / CREATE / REPEAT";position:absolute;bottom:22px;left:22px;font:700 1.1rem 'Space Grotesk';letter-spacing:.13em}
+    .about-copy h2{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.05em;margin-bottom:22px}
+    .about-copy p{color:var(--muted);margin:0 0 16px}
+    .pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+    .pill{padding:8px 12px;border:1px solid var(--line);border-radius:30px;color:#ddd;font-size:.8rem}
+    .contact{padding:85px 0;background:linear-gradient(110deg,#1a100b,#0c0c0c 60%);border-top:1px solid #382116}
+    .contact-inner{display:flex;justify-content:space-between;align-items:center;gap:35px}
+    .contact h2{font-size:clamp(2.5rem,6vw,4.8rem);letter-spacing:-.06em;max-width:680px}
+    .contact h2 span{color:var(--accent)}
+    .contact p{color:var(--muted);margin-top:17px}
+    footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .socials{display:flex;gap:20px}
+    .socials a:hover{color:var(--accent)}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:760px){
+      .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#101010;padding:22px;width:100%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+      .nav-links.open{display:flex}.menu{display:block}.nav-cta{display:none}
+      .hero{min-height:620px;padding:75px 0}.hero-note{margin-top:48px;gap:25px}
+      section{padding:75px 0}.section-head,.contact-inner{display:block}.section-head p{margin-top:15px}
+      .work-grid,.about-grid{grid-template-columns:1fr}.work-thumb{height:220px}.service-grid{grid-template-columns:1fr}
+      .about-grid{gap:30px}.about-art{min-height:300px}.contact .btn{margin-top:25px}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home">EDIT<span>HUB</span><small style="font:500 .58rem 'DM Sans';letter-spacing:.18em;color:#aaa;display:block;margin-top:-3px">VIDEO EDITOR</small></a>
+      <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#work">My Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Let's work together ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="eyebrow">Creative video editing studio</div>
+        <h1>TURNING<br>FRAMES INTO<br><span>FEELINGS.</span></h1>
+        <p class="hero-copy">I’m EDIT HUB — a video editor focused on cinematic visuals, engaging reels and content that makes people stop scrolling.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#work">Explore my work <span>↗</span></a>
+          <a class="btn-outline" href="#contact">Let's talk</a>
+        </div>
+        <div class="hero-note">
+          <div><strong>REELS</strong>Short-form content</div>
+          <div><strong>YOUTUBE</strong>Long-form edits</div>
+          <div><strong>CINEMATIC</strong>Story-driven visuals</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Selected projects</div><h2>THE WORK<br>SPEAKS.</h2></div>
+          <p>A selection of edits, styles and visual stories. Replace these sample tiles with your own videos and project links.</p>
+        </div>
+        <div class="work-grid">
+          <a class="work-card reveal" href="#contact"><div class="work-thumb"><div class="thumb-label">Cinematic<br>Stories</div><span class="play">▶</span></div><div class="work-info"><div><h3>Cinematic Edits</h3><p>Colour • Rhythm • Storytelling</p></div><span class="tag">01 / FILM</span></div></a>
+          <a class="work-card reveal" href="#contact"><div class="work-thumb"><div class="thumb-label">Reels that<br>connect</div><span class="play">▶</span></div><div class="work-info"><div><h3>Instagram Reels</h3><p>Fast-paced • Trend-led • Engaging</p></div><span class="tag">02 / SOCIAL</span></div></a>
+          <a class="work-card reveal" href="#contact"><div class="work-thumb"><div class="thumb-label">YouTube<br>Visuals</div><span class="play">▶</span></div><div class="work-info"><div><h3>YouTube Videos</h3><p>Clean cuts • Motion • Flow</p></div><span class="tag">03 / VIDEO</span></div></a>
+          <a class="work-card reveal" href="#contact"><div class="work-thumb"><div class="thumb-label">Brand<br>Identity</div><span class="play">▶</span></div><div class="work-info"><div><h3>Promotional Edits</h3><p>Product • Business • Branding</p></div><span class="tag">04 / BRAND</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">What I do</div><h2>BUILT FOR<br>THE BIG IDEA.</h2></div><p>From the first cut to the final colour grade, every detail is shaped to support your story and your audience.</p></div>
+        <div class="service-grid">
+          <article class="service reveal"><div class="num">01 / SHORT FORM</div><h3>Reels & Shorts</h3><p>Attention-grabbing edits for Instagram Reels, YouTube Shorts and social media.</p></article>
+          <article class="service reveal"><div class="num">02 / LONG FORM</div><h3>YouTube Editing</h3><p>Well-paced videos with clean cuts, sound design, subtitles and motion graphics.</p></article>
+          <article class="service reveal"><div class="num">03 / CREATIVE</div><h3>Cinematic & Promo</h3><p>Visual storytelling for personal brands, products, events and businesses.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-art reveal" role="img" aria-label="Video editing workspace"></div>
+        <div class="about-copy reveal"><div class="eyebrow">Behind the edits</div><h2>CREATIVITY IN<br>EVERY CUT.</h2><p>Welcome to EDIT HUB. I turn raw footage into polished videos with a focus on timing, storytelling and visual style.</p><p>Whether it’s a quick reel or a cinematic project, my goal is simple: make every second count.</p><div class="pill-row"><span class="pill">Storytelling</span><span class="pill">Colour grading</span><span class="pill">Sound design</span><span class="pill">Motion graphics</span><span class="pill">Social content</span></div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <div><div class="eyebrow">Have a project in mind?</div><h2>LET'S MAKE<br>SOMETHING <span>UNFORGETTABLE.</span></h2><p>Tell me what you're creating. Let's bring your idea to life.</p></div>
+        <a class="btn" id="contactBtn" href="https://www.instagram.com/Edit_hub35x/" target="_blank" rel="noopener">Contact EDIT HUB ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><div>© <span id="year"></span> EDIT HUB. All rights reserved.</div><div class="socials"><a href="https://www.instagram.com/Edit_hub35x/" target="_blank" rel="noopener">Instagram @Edit_hub35x ↗</a><a href="#home">Back to top ↑</a></div></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn=document.getElementById('menuBtn'), navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
